@@ -3,7 +3,6 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-
 import json
 
 from admins.models import RegisterUserTable
@@ -59,14 +58,12 @@ def UserLoginPage(request):
                 request.session['username'] = user.username
                 request.session['email'] = user.email
                 request.session['address'] = user.address
-
                 return redirect('userhome')
 
-            else:
-                messages.error(
-                    request,
-                    'Your Account is not Activated. Please activate and try again.'
-                )
+            messages.error(
+                request,
+                'Your Account is not Activated. Please activate and try again.'
+            )
 
         except RegisterUserTable.DoesNotExist:
             messages.error(request, 'Invalid username or password.')
@@ -84,8 +81,7 @@ def AdminLoginPage(request):
             request.session['admin'] = True
             return redirect('adminhome')
 
-        else:
-            messages.error(request, 'Please check your login details.')
+        messages.error(request, 'Please check your login details.')
 
     return render(request, 'admins/adminlogin.html')
 
@@ -101,7 +97,7 @@ def UserActivateFunction(request, pk):
     user = get_object_or_404(RegisterUserTable, id=pk)
     user.is_active = True
     user.save()
-    return redirect('ViewUserPage')
+    return redirect('userlist')
 
 
 # Deactivate User
@@ -109,7 +105,7 @@ def UserDeactivateFunction(request, pk):
     user = get_object_or_404(RegisterUserTable, id=pk)
     user.is_active = False
     user.save()
-    return redirect('ViewUserPage')
+    return redirect('userlist')
 
 
 # Edit User
@@ -120,8 +116,7 @@ def user_edit(request, pk):
         user.email = request.POST.get('email')
         user.address = request.POST.get('address')
         user.save()
-
-        return redirect('ViewUserPage')
+        return redirect('userlist')
 
     return render(request, 'admins/userlist.html', {'user': user})
 
@@ -158,22 +153,22 @@ def api_login(request):
                     }
                 })
 
-            return JsonResponse(
-                {'status': 'error', 'error': 'Account not active'},
-                status=403
-            )
+            return JsonResponse({
+                'status': 'error',
+                'error': 'Account not active'
+            }, status=403)
 
         except RegisterUserTable.DoesNotExist:
-            return JsonResponse(
-                {'status': 'error', 'error': 'Invalid credentials'},
-                status=401
-            )
+            return JsonResponse({
+                'status': 'error',
+                'error': 'Invalid credentials'
+            }, status=401)
 
         except Exception as e:
-            return JsonResponse(
-                {'status': 'error', 'error': str(e)},
-                status=500
-            )
+            return JsonResponse({
+                'status': 'error',
+                'error': str(e)
+            }, status=500)
 
     return JsonResponse({'error': 'POST required'}, status=405)
 
@@ -219,9 +214,9 @@ def api_register(request):
             })
 
         except Exception as e:
-            return JsonResponse(
-                {'status': 'error', 'error': str(e)},
-                status=500
-            )
+            return JsonResponse({
+                'status': 'error',
+                'error': str(e)
+            }, status=500)
 
     return JsonResponse({'error': 'POST required'}, status=405)
