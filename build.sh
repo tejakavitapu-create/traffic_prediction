@@ -6,7 +6,7 @@ set -o errexit
 python3 --version
 
 # Install dependencies
-pip install -r requirements.txt
+pip install -r users/requirements.txt
 
 # Run migrations
 python3 manage.py makemigrations
