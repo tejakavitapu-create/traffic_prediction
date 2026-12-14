@@ -9,7 +9,11 @@ import pandas as pd
 import os
 import joblib
 
-MODEL_PATH = r'media\traffic_model.joblib'
+MEDIA_DIR = os.path.join(settings.BASE_DIR, 'media')
+
+os.makedirs(MEDIA_DIR, exist_ok=True)
+
+MODEL_PATH = os.path.join(MEDIA_DIR, 'traffic_model.joblib')
 
 def train_vehicles_model(file_path, model_type="random_forest"):
 
@@ -74,7 +78,7 @@ def get_model():
 
         print("Training new model")
 
-        file_path = r"media\traffic.csv"
+        file_path = os.path.join(settings.BASE_DIR, 'media', 'traffic.csv')
 
         return train_vehicles_model(file_path)
 
