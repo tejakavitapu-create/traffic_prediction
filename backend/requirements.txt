@@ -1,0 +1,12 @@
+Django
+scikit-learn
+requests
+pandas
+joblib
+urllib3
+gunicorn
+whitenoise
+django-cors-headers
+matplotlib
+seaborn
+statsmodels
